@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Schello Mayekok-Coklee</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Syne:wght@400;600;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --haiti-blue: #003f7d;
+      --haiti-red: #d21034;
+      --gold: #e8b84b;
+      --cream: #fdf6ec;
+      --deep: #0a0a0a;
+      --warm-gray: #f5f0e8;
+      --text: #1a1a1a;
+      --muted: #6b6b6b;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 4rem;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--gold);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--gold);
+      letter-spacing: 0.02em;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #fff;
+      text-decoration: none;
+      transition: color 0.25s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── SECTIONS ── */
+    section { min-height: 100vh; padding: 8rem 4rem 6rem; }
+
+    /* ── HOME ── */
+    #home {
+      position: relative;
+      display: flex; flex-direction: column; justify-content: center;
+      background: var(--deep);
+      overflow: hidden;
+    }
+
+    /* Haitian flag stripes: subtle background element */
+    .flag-bg {
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        linear-gradient(180deg,
+          rgba(0,63,125,0.18) 0%,
+          rgba(0,63,125,0.18) 50%,
+          rgba(210,16,52,0.15) 50%,
+          rgba(210,16,52,0.15) 100%);
+    }
+    .flag-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(232,184,75,0.08) 0%, transparent 70%);
+    }
+
+    /* Decorative circles */
+    .circle-deco {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .circle-deco.c1 {
+      width: 500px; height: 500px;
+      right: -80px; top: -80px;
+      border: 1.5px solid rgba(232,184,75,0.2);
+    }
+    .circle-deco.c2 {
+      width: 300px; height: 300px;
+      right: 60px; top: 60px;
+      border: 1px solid rgba(0,63,125,0.4);
+    }
+    .circle-deco.c3 {
+      width: 700px; height: 700px;
+      left: -200px; bottom: -200px;
+      border: 1px solid rgba(210,16,52,0.1);
+    }
+
+    .home-content { position: relative; z-index: 2; max-width: 800px; }
+
+    .home-tag {
+      display: inline-block;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 0.35rem 1rem;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .home-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 7vw, 6.5rem);
+      color: #fff;
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.9s 0.1s ease both;
+    }
+    .home-name span { color: var(--gold); font-style: italic; }
+
+    .home-flag-line {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 2rem;
+      animation: fadeUp 1s 0.2s ease both;
+    }
+    .flag-stripe {
+      height: 4px; width: 60px; border-radius: 2px;
+    }
+    .flag-stripe.blue { background: var(--haiti-blue); }
+    .flag-stripe.red { background: var(--haiti-red); }
+
+    .home-sub {
+      font-size: 1.2rem;
+      color: rgba(255,255,255,0.78);
+      line-height: 1.8;
+      max-width: 580px;
+      margin-bottom: 3rem;
+      animation: fadeUp 1s 0.3s ease both;
+    }
+    .home-sub strong { color: var(--gold); font-weight: 500; }
+
+    .home-cards {
+      display: flex; gap: 1.2rem; flex-wrap: wrap;
+      animation: fadeUp 1s 0.45s ease both;
+    }
+    .home-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-top: 3px solid var(--gold);
+      padding: 1.2rem 1.5rem;
+      min-width: 160px;
+      transition: transform 0.25s, background 0.25s;
+    }
+    .home-card:hover {
+      transform: translateY(-4px);
+      background: rgba(232,184,75,0.08);
+    }
+    .home-card-icon { font-size: 1.6rem; margin-bottom: 0.5rem; }
+    .home-card-label {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+    }
+    .home-card-val {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #fff;
+      margin-top: 0.25rem;
+    }
+
+    /* scroll cue */
+    .scroll-cue {
+      position: absolute; bottom: 2.5rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+      animation: fadeIn 1.5s 1s ease both;
+    }
+    .scroll-cue span {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.65rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: rgba(255,255,255,0.35);
+    }
+    .scroll-arrow {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, rgba(232,184,75,0.8), transparent);
+      animation: scrollPulse 1.6s infinite;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      background: var(--warm-gray);
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .section-header {
+      display: flex; align-items: baseline; gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .section-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      color: rgba(0,0,0,0.06);
+      line-height: 1;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      color: var(--text);
+      line-height: 1.1;
+    }
+    .section-title em { color: var(--haiti-red); font-style: italic; }
+    .gold-rule {
+      width: 60px; height: 3px;
+      background: var(--gold);
+      margin-bottom: 3rem;
+    }
+
+    /* About layout */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .about-text p {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: #333;
+      margin-bottom: 1.2rem;
+    }
+    .about-text p strong { color: var(--haiti-blue); }
+
+    /* Dog images */
+    .dog-section-label {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .dog-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+    }
+    .dog-card {
+      border-radius: 2px;
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 4/3;
+      background: #ddd;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .dog-card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    }
+    .dog-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .dog-label {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.65), transparent);
+      color: #fff;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.8rem 0.7rem 0.5rem;
+    }
+
+    /* ── EDUCATION ── */
+    #education {
+      background: var(--deep);
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    #education .section-num { color: rgba(255,255,255,0.05); }
+    #education .section-title { color: #fff; }
+    #education .section-title em { color: var(--gold); }
+
+    .edu-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .edu-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-left: 4px solid var(--gold);
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .edu-card::before {
+      content: '🎓';
+      position: absolute;
+      top: -10px; right: -10px;
+      font-size: 6rem;
+      opacity: 0.06;
+    }
+    .edu-school {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: #fff;
+      margin-bottom: 0.4rem;
+    }
+    .edu-location {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+    .edu-details { display: flex; flex-direction: column; gap: 1rem; }
+    .edu-detail-row {
+      display: flex; gap: 1rem; align-items: flex-start;
+    }
+    .edu-detail-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+    .edu-detail-text {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.6;
+    }
+    .edu-detail-text strong { color: #fff; }
+
+    .grad-badge {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: linear-gradient(135deg, var(--gold), #c9961f);
+      color: #000;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.6rem 1.2rem;
+      margin-top: 1.5rem;
+      border-radius: 2px;
+    }
+
+    /* Timeline side */
+    .edu-vision p {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 1.2rem;
+    }
+    .edu-vision p strong { color: var(--gold); }
+
+    .timeline {
+      margin-top: 2rem;
+      position: relative;
+      padding-left: 1.5rem;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+    .timeline-item {
+      margin-bottom: 1.5rem;
+      padding-left: 1rem;
+      position: relative;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -1.5rem; top: 0.45rem;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 2px solid var(--deep);
+    }
+    .timeline-year {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+    .timeline-event {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.7);
+      margin-top: 0.15rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #050505;
+      border-top: 1px solid rgba(232,184,75,0.2);
+      padding: 2.5rem 4rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .footer-name {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold);
+      font-size: 1.1rem;
+    }
+    .footer-copy {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.25);
+      letter-spacing: 0.06em;
+    }
+    .footer-flags { font-size: 1.4rem; letter-spacing: 0.1em; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(0.9); }
+      50%       { opacity: 1;   transform: scaleY(1); }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      section { padding: 7rem 1.5rem 4rem; }
+      .about-grid, .edu-layout { grid-template-columns: 1fr; }
+      .dog-grid { grid-template-columns: 1fr 1fr; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">S. Mayekok-Coklee</div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════════ HOME ══════════════ -->
+<section id="home">
+  <div class="flag-bg"></div>
+  <div class="circle-deco c1"></div>
+  <div class="circle-deco c2"></div>
+  <div class="circle-deco c3"></div>
+
+  <div class="home-content">
+    <div class="home-tag">Haitian American · Boston, MA</div>
+
+    <h1 class="home-name">
+      Schello<br/>
+      <span>Mayekok-Coklee</span>
+    </h1>
+
+    <div class="home-flag-line">
+      <div class="flag-stripe blue"></div>
+      <div class="flag-stripe red"></div>
+      <span style="font-family:'Syne',sans-serif;font-size:0.75rem;letter-spacing:0.12em;color:rgba(255,255,255,0.4);text-transform:uppercase;">Haitian Pride · Global Soul</span>
+    </div>
+
+    <p class="home-sub">
+      I am <strong>proudly Haitian American</strong> — deeply rooted in the vibrant culture, resilience, and identity of Haiti. At the same time, I carry an open heart toward the full richness of the <strong>Caribbean world</strong> and every culture our globe has to offer.
+    </p>
+
+    <div class="home-cards">
+      <div class="home-card">
+        <div class="home-card-icon">🇭🇹</div>
+        <div class="home-card-label">Heritage</div>
+        <div class="home-card-val">Haitian American</div>
+      </div>
+      <div class="home-card">
+        <div class="home-card-icon">🌊</div>
+        <div class="home-card-label">Curiosity</div>
+        <div class="home-card-val">Caribbean & World Cultures</div>
+      </div>
+      <div class="home-card">
+        <div class="home-card-icon">📍</div>
+        <div class="home-card-label">Based in</div>
+        <div class="home-card-val">Boston, MA</div>
+      </div>
+      <div class="home-card">
+        <div class="home-card-icon">🎓</div>
+        <div class="home-card-label">Class of</div>
+        <div class="home-card-val">2027</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-cue">
+    <div class="scroll-arrow"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ══════════════ ABOUT ══════════════ -->
+<section id="about">
+  <div class="section-header reveal">
+    <span class="section-num">02</span>
+    <h2 class="section-title">About <em>Me</em></h2>
+  </div>
+  <div class="gold-rule reveal"></div>
+
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>
+        Hi, I'm <strong>Schello</strong> — a proud Haitian American from Boston. Dogs have always held a special place in my life. There's something about their loyalty, power, and heart that I deeply connect with.
+      </p>
+      <p>
+        My dream dog is the <strong>Cane Corso</strong> — an Italian Mastiff known for its commanding presence, deep loyalty to family, and remarkable intelligence. Whether brindle, black, fawn, grey, or chestnut, every Cane Corso carries its own beauty.
+      </p>
+      <p>
+        Growing up, I've learned that loving your own culture doesn't mean closing yourself off — it means building a strong foundation to explore the world from. From the rhythms of <strong>Haitian Kompa</strong> to the flavors of Jamaica, Trinidad, and beyond, culture is something to celebrate together.
+      </p>
+      <p>
+        When I'm not in school, you'll likely find me exploring new music, thinking about the future, and — of course — dreaming about the day I bring home my first Cane Corso pup.
+      </p>
+    </div>
+
+    <div class="reveal">
+      <div class="dog-section-label">Dream Dog — Cane Corso 🐾</div>
+      <div class="dog-grid">
+        <div class="dog-card">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Cane_corso_formentino_puppy.jpg/640px-Cane_corso_formentino_puppy.jpg"
+            alt="Cane Corso Formentino Puppy"
+            onerror="this.src='https://placedog.net/400/300?id=1'"
+          />
+          <div class="dog-label">Formentino Puppy</div>
+        </div>
+        <div class="dog-card">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Cane_corso_adulto.jpg/640px-Cane_corso_adulto.jpg"
+            alt="Cane Corso Adult Black"
+            onerror="this.src='https://placedog.net/400/300?id=2'"
+          />
+          <div class="dog-label">Black Adult</div>
+        </div>
+        <div class="dog-card">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Cane_Corso_600.jpg/640px-Cane_Corso_600.jpg"
+            alt="Cane Corso Grey"
+            onerror="this.src='https://placedog.net/400/300?id=3'"
+          />
+          <div class="dog-label">Grey Adult</div>
+        </div>
+        <div class="dog-card">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Cane_corso_puppy_%28Canis_lupus_familiaris%29.jpg/640px-Cane_corso_puppy_%28Canis_lupus_familiaris%29.jpg"
+            alt="Cane Corso Puppy Brindle"
+            onerror="this.src='https://placedog.net/400/300?id=4'"
+          />
+          <div class="dog-label">Brindle Puppy</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ EDUCATION ══════════════ -->
+<section id="education">
+  <div class="section-header reveal">
+    <span class="section-num">03</span>
+    <h2 class="section-title">My <em>Education</em></h2>
+  </div>
+  <div class="gold-rule reveal"></div>
+
+  <div class="edu-layout">
+    <div class="edu-card reveal">
+      <div class="edu-school">Brooke High School</div>
+      <div class="edu-location">📍 Boston, Massachusetts</div>
+      <div class="edu-details">
+        <div class="edu-detail-row">
+          <div class="edu-detail-icon">📅</div>
+          <div class="edu-detail-text">
+            <strong>Currently Enrolled</strong><br/>
+            Working hard every day to grow academically and personally.
+          </div>
+        </div>
+        <div class="edu-detail-row">
+          <div class="edu-detail-icon">🏙️</div>
+          <div class="edu-detail-text">
+            <strong>Location:</strong> Boston, MA — a city full of history, diversity, and opportunity.
+          </div>
+        </div>
+        <div class="edu-detail-row">
+          <div class="edu-detail-icon">🌟</div>
+          <div class="edu-detail-text">
+            Bringing my Haitian American identity and cultural pride into everything I do, inside and outside the classroom.
+          </div>
+        </div>
+      </div>
+      <div class="grad-badge">🎓 Graduating · Class of 2027</div>
+    </div>
+
+    <div class="edu-vision reveal">
+      <p>
+        School is more than grades — it's where I'm building the version of myself I want to become. At <strong>Brooke High School</strong>, I carry my culture, my curiosity, and my drive every single day.
+      </p>
+      <p>
+        Growing up as a <strong>Haitian American in Boston</strong> has shaped my perspective in powerful ways. I see education as a tool not just for personal success, but for being able to represent my community, my heritage, and my generation.
+      </p>
+      <p>
+        By <strong>2027</strong>, I'll walk across that graduation stage — just the beginning of everything ahead.
+      </p>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-year">2024–Present</div>
+          <div class="timeline-event">Enrolled at Brooke High School, Boston</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2026</div>
+          <div class="timeline-event">Junior year — building on goals and vision</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2027</div>
+          <div class="timeline-event">🎓 Graduation — Class of 2027</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">Future</div>
+          <div class="timeline-event">The world is wide open ✨</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Schello Mayekok-Coklee</div>
+  <div class="footer-flags">🇭🇹 🌊 🐾</div>
+  <div class="footer-copy">Boston, MA · Class of 2027</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
